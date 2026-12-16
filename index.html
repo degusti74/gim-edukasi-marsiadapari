@@ -50,6 +50,7 @@
     #app-shell {
       width: 100vw;
       height: 100vh;
+      height: calc(var(--vh, 1vh) * 100);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -58,13 +59,13 @@
 
     #game-viewport {
       position: relative;
-      width: min(100vw, calc(100vh * (16 / 9)));
-      height: min(100vh, calc(100vw * (9 / 16)));
+      width: min(100vw, calc(var(--vh, 1vh) * 100 * (16 / 9)));
+      height: min(calc(var(--vh, 1vh) * 100), calc(100vw * (9 / 16)));
       aspect-ratio: 16 / 9;
       overflow: hidden;
       background: #0369A1;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
-      font-size: clamp(10px, min(1.38vw, 2.45vh), 18px);
+      font-size: clamp(10px, min(1.38vw, calc(var(--vh, 1vh) * 2.45)), 18px);
     }
 
     .gorga-border-top,
@@ -1890,7 +1891,7 @@
     .cs-card { background:rgba(255,251,235,0.92); border:4px solid #F59E0B; border-radius:1.3em; padding:0.6em; display:flex; flex-direction:column; align-items:center; gap:0.5em; cursor:pointer; font:inherit; transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease; box-shadow:0 10px 24px rgba(0,0,0,0.35); }
     .cs-card:hover { transform:translateY(-3px); }
     .cs-card.selected { border-color:#B91C1C; background:linear-gradient(180deg,#FEF9C3,#FFFBEB); box-shadow:0 0 0 4px #FDE047, 0 12px 28px rgba(185,28,28,0.45); transform:translateY(-4px); }
-    .cs-portrait { display:block; width:12em; max-width:100%; height:min(34vh, 16em); border-radius:0.9em; overflow:hidden; background:#E0F2FE; }
+    .cs-portrait { display:block; width:12em; max-width:100%; height:min(calc(var(--vh, 1vh) * 34), 16em); border-radius:0.9em; overflow:hidden; background:#E0F2FE; }
     .cs-portrait img, .cs-portrait svg { width:100%; height:100%; object-fit:cover; object-position:50% 20%; display:block; }
     .cs-label { display:flex; flex-direction:column; line-height:1.15; text-align:center; }
     .cs-label small { font-size:0.68em; font-weight:800; letter-spacing:0.1em; color:#9A3412; }
@@ -8243,6 +8244,7 @@
     (function () {
       function chk() {
         try {
+          document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px');
           var touch = (navigator.maxTouchPoints || 0) > 0 || ('ontouchstart' in window);
           var portrait = window.innerHeight > window.innerWidth * 1.05;
           document.documentElement.classList.toggle('need-rotate', !!(touch && portrait));
